@@ -1,9 +1,9 @@
-# Editores Harbiz v6.5 · Pruebas
+# Editores Harbiz v6.5.1 · Pruebas
 
-Entorno de prueba separado de la aplicación principal. Contiene únicamente el shell público de la PWA, sin bibliotecas privadas ni datos de clientes.
+Corrección del selector táctil de ejercicios en Programas y Workouts. La selección se confirma al finalizar un toque, aunque se pierda el foco o no se genere un click. Los gestos de desplazamiento o cancelados no seleccionan ejercicios. Se conservan el nombre y el ID original.
 
-La versión de prueba usa bases de datos locales, almacenamiento de borradores y cachés independientes. Los borradores de Drive se guardan bajo el prefijo `harbiz-test65-draft-`, que no coincide con los de la aplicación principal. Las bibliotecas de ejercicios y clientes se consultan de forma privada con autorización de la cuenta laboral.
+Entorno separado de la aplicación principal. Sin bibliotecas privadas ni datos de clientes en el repositorio. Usa las mismas bibliotecas privadas de Drive con autorización, pero bases de datos locales, cachés y borradores propios de prueba. Los archivos de borrador de Drive usan el prefijo `harbiz-test65-draft-`, que no coincide con los de producción.
 
-El cliente OAuth y los orígenes permitidos se mantienen; la autorización utiliza el mismo origen `https://jribot89.github.io`. No hay claves ni tokens privados en este repositorio.
+Al actualizar desde la 6.5, recarga la aplicación y pulsa **Guardar y actualizar** cuando aparezca el aviso. No borres los datos del navegador: los borradores se conservan.
 
 La importación y validación de JSON no crean ni asignan entrenamientos en Harbiz. La aplicación principal permanece en su repositorio original.
