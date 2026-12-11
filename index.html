@@ -453,7 +453,7 @@ function renderList(){
  }
  if(page>0)btn('Anterior',()=>{list.dataset.page=page-1;renderList();},list);if(start+size<all.length)btn('Siguiente',()=>{list.dataset.page=page+1;renderList();},list);
 }
-function exportObject(data,name){if(data.format==='harbiz-editor'){if(data.type!=='ejercicio'){Harbiz65.ensure(data.content,data.type);data.version=3;}if(!V6.reviewJSON(data))return;}downloadFile(document,new File([JSON.stringify(data,null,2)],safeName(name,'Harbiz')+'.json',{type:'application/json'}));}
+function exportObject(data,name){data=structuredClone(data);if(data.format==='harbiz-editor'){if(data.type!=='ejercicio'){Harbiz65.ensure(data.content,data.type);V6.resolveKnownIds?.(data.content,data.type);data.version=3;if(V6.collectChecks(data.content,data.type).some(i=>i.severity==='error')){V6.showCheckDetails(data.content,data.type);return;}}if(!V6.reviewJSON(data))return;}downloadFile(document,new File([JSON.stringify(data,null,2)],safeName(name,'Harbiz')+'.json',{type:'application/json'}));}
 function previewRows(container,rows){const scroll=node('div',undefined,container,{class:'preview-table'}),table=node('table',undefined,scroll),head=node('tr',undefined,node('thead',undefined,table));for(const caption of ['Bloque','Ejercicio','Series','Repeticiones / carga','Descanso','Observaciones'])node('th',caption,head);const body=node('tbody',undefined,table);for(const r of rows){const tr=node('tr',undefined,body);for(const value of [r.code,r.exercise,...r.values])node('td',value,tr);}}
 function detail(x){
  const box=document.getElementById('detail');box.replaceChildren();const r=x.remote||x.draft.content,kind=activeKind;node('h3',r.name||'Sin nombre',box);
