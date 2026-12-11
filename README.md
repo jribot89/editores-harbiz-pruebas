@@ -1,3 +1,3 @@
-# Editores Harbiz v6.5.3 · Pruebas
+# Editores Harbiz v6.5.4 · Pruebas
 
-Tipografía global uniforme por sesión PDF, observaciones al mismo tamaño en cursiva y alturas de fila automáticas. Producción permanece en 6.5.2. Sin bibliotecas privadas ni clientes.
+PDF compacto: logo menor, Sets/Reps/Rec, fuente global máxima 12,5pt y bloques nativos Harbiz. Producción permanece en 6.5.2. Sin bibliotecas privadas ni clientes.
