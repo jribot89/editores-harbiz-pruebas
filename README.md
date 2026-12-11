@@ -1,3 +1,3 @@
-# Editores Harbiz v6.5.4 · Pruebas
+# Editores Harbiz v6.5.5 · Pruebas
 
-PDF compacto: logo menor, Sets/Reps/Rec, fuente global máxima 12,5pt y bloques nativos Harbiz. Producción permanece en 6.5.2. Sin bibliotecas privadas ni clientes.
+Cambio exclusivamente visual en PDF: Sets combinado verticalmente para SS, centrado SS y número. JSON e integración Harbiz intactos. Producción permanece en 6.5.2. Sin bibliotecas privadas ni clientes.
