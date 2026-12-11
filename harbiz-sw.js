@@ -1,0 +1,13 @@
+'use strict';
+const CACHE='harbiz-pruebas-shell-v6.5-20261211';
+const SHELL=['./','./index.html','./harbiz.webmanifest','./harbiz-icon-192.png','./harbiz-icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{try{await c.addAll(SHELL);}catch(err){await caches.delete(CACHE);throw err;}})));
+self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('harbiz-pruebas-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url),allowed=SHELL.map(p=>new URL(p,self.registration.scope).href);
+ if(e.request.method!=='GET'||u.origin!==self.location.origin||!allowed.includes(u.href))return;
+ // A controlled tab keeps a coherent shell until it accepts the waiting update.
+ if(e.request.mode==='navigate'){e.respondWith(caches.open(CACHE).then(async c=>(await c.match('./index.html'))||fetch(e.request)));return;}
+ e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request))||fetch(e.request)));
+});
