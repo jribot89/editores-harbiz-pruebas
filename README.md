@@ -1,6 +1,6 @@
-# Editores Harbiz v6.5.1 · Pruebas
+# Editores Harbiz v6.5.2 · Pruebas
 
-Corrección del selector táctil de ejercicios en Programas y Workouts. La selección se confirma al finalizar un toque, aunque se pierda el foco o no se genere un click. Los gestos de desplazamiento o cancelados no seleccionan ejercicios. Se conservan el nombre y el ID original.
+Selector móvil con panel de búsqueda independiente del editor. La lista permanece abierta al ocultarse el teclado o perder el foco. Permite buscar, confirmar nombre e ID, cancelar o conservar un nombre pendiente de identificación. En ordenador se mantiene el autocompletado habitual. Pruebas automatizadas con Chromium emulado; pendiente de confirmación en iPhone físico.
 
 Entorno separado de la aplicación principal. Sin bibliotecas privadas ni datos de clientes en el repositorio. Usa las mismas bibliotecas privadas de Drive con autorización, pero bases de datos locales, cachés y borradores propios de prueba. Los archivos de borrador de Drive usan el prefijo `harbiz-test65-draft-`, que no coincide con los de producción.
 
