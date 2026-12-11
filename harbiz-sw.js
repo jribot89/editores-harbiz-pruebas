@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='harbiz-pruebas-shell-v6.5.2-20261211-picker2';
+const CACHE='harbiz-pruebas-shell-v6.5.1-20261211-touch1';
 const SHELL=['./','./index.html','./harbiz.webmanifest','./harbiz-icon-192.png','./harbiz-icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{try{await c.addAll(SHELL);}catch(err){await caches.delete(CACHE);throw err;}})));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
