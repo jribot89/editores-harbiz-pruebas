@@ -1,0 +1,30 @@
+{
+  "Guia-v6.5.6.md": {
+    "bytes": 4704,
+    "sha256": "b6a775b8378fcd0163bcbe8e4ae0034bbd708e9973c6916cb7f373b50739f852"
+  },
+  "harbiz-workout.schema.json": {
+    "bytes": 12497,
+    "sha256": "726c62420f59fdb0417e752a7d6ff53224dae3b888a58d1c5035db11cef43d86"
+  },
+  "Editores-Harbiz-v6.5.6-PWA.zip": {
+    "bytes": 4208902,
+    "sha256": "be78ec7cdf9e64ea26532c58e18753d1e8d82f4a8ef41e6d70356480b6b15421"
+  },
+  "Editores-Harbiz-v6.5.6.html": {
+    "bytes": 493112,
+    "sha256": "24231e85c1f98bd21ad8f0127b85c9d1c73c5797d341f15cf2093e6a7a66ba9f"
+  },
+  "INSTRUCCIONES-CHATGPT-Editores-Harbiz.md": {
+    "bytes": 15649,
+    "sha256": "704f55100f8ca74b941fa7dfee81c94680e0fd90157d0e5b0386cbcd62054f1b"
+  },
+  "Informe-v6.5.6.md": {
+    "bytes": 5504,
+    "sha256": "87ba6930a8b9dc6408c3971435b2d7499f1c3e6a8bec0e8d329ce031c69b32e5"
+  },
+  "harbiz-program.schema.json": {
+    "bytes": 20326,
+    "sha256": "0d47e7de3d9f0d4fcd38ee2c98a1035151ed3b1f1d811de84019e200964bf1e2"
+  }
+}

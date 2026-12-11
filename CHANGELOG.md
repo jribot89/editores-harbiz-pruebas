@@ -1,0 +1,24 @@
+# v6.5.6
+
+- Simplificación de Programas y Workouts; Abrir programa/workout con comprobación del editor.
+- Validación, resolución de IDs y vista de compatibilidad integradas en indicadores y exportación.
+- Gestión individual/múltiple de borradores con confirmación, marcas persistentes y cola sin conexión.
+- Migración verificada a carpeta normal de Drive con drive.file y papelera; respaldos antiguos conservados.
+- Protección contra reaparición y guardados automáticos atrasados de borradores eliminados.
+- PDF 6.5.5 conservado; service worker y versiones actualizados.
+
+# Historial
+
+## 6.5.2 - SS por bloques, revisión pendiente de aprobación
+
+Basada en 6.5.1. Individual/SS en filas, rondas comunes con series individuales originales, descansos por ejercicio, PDF con contenedores semanales, JSON contrato 3 y revisión de compatibilidad. Duplicación completa independiente de sesiones y programador semanal cronológico con IDs estables, repeticiones, orden por día y pendientes. Caché blockss3.
+
+No se ha publicado. Se mantienen los tres editores, bibliotecas y borradores privados, sincronización, validación, funcionamiento sin conexión y diseño corporativo. El selector de ejercicios es el aprobado en 6.5.1.
+
+## 6.5.1 - versión definitiva publicada
+
+Aprobada por Juan y vigente en la PWA habitual. Se conserva íntegra como respaldo y base de esta revisión.
+
+## Revisión anterior llamada 6.5.2 - descartada
+
+El panel móvil independiente se descartó por preferencia del usuario. No forma parte de este desarrollo. El nuevo trabajo vuelve a partir de 6.5.1, según la solicitud posterior de Juan. El historial de Git se conserva.

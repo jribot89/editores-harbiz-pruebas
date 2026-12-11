@@ -1,0 +1,876 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:editores-harbiz:program:3",
+  "title": "Editores Harbiz program contrato 3, compatible con 1 y 2 mediante revisión",
+  "description": "Contrato 3: Individual/SS por bloque completo y semana. Series originales permanecen en values[0]/weeks[w][0]. Las rondas comunes están en blocks[letra].rounds. Descanso exclusivamente en cada fila; el último activo termina la ronda. groups es la proyección derivada de activos; la app valida concordancia, IDs, límites y descansos. Los contratos anteriores requieren conversión confirmada si contienen agrupaciones. Conversión Harbiz v6.5.4: códigos A1/A2 generan un encabezado nativo Bloque A antes de los ejercicios; contar bloques y SS dentro de 25 elementos. Sin duplicar estos encabezados en content.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "type",
+    "content"
+  ],
+  "properties": {
+    "format": {
+      "const": "harbiz-editor"
+    },
+    "version": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "type": {
+      "const": "programa"
+    },
+    "content": {
+      "type": "object"
+    },
+    "clients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "content": {
+          "$ref": "#/$defs/content1"
+        }
+      }
+    },
+    {
+      "properties": {
+        "version": {
+          "const": 2
+        },
+        "content": {
+          "$ref": "#/$defs/content2"
+        }
+      }
+    },
+    {
+      "properties": {
+        "version": {
+          "const": 3
+        },
+        "content": {
+          "$ref": "#/$defs/content3"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "values": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "minItems": 4,
+      "maxItems": 4,
+      "items": false
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "rowIds",
+        "rounds",
+        "restBetweenExercises",
+        "restBetweenRounds",
+        "instructions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "superset",
+            "circuit"
+          ]
+        },
+        "rowIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "restBetweenExercises": {
+          "type": "string"
+        },
+        "restBetweenRounds": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "exerciseRest": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "groups"
+      ],
+      "properties": {
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "row1": {
+      "type": "object",
+      "required": [
+        "code",
+        "exercise",
+        "weeks"
+      ],
+      "properties": {
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string"
+        },
+        "exercise": {
+          "type": "string"
+        },
+        "exerciseId": {
+          "type": "string"
+        },
+        "values": {
+          "$ref": "#/$defs/values"
+        },
+        "weeks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 104,
+          "items": {
+            "$ref": "#/$defs/values"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "content1": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "clientIds",
+        "startDate",
+        "weekCount",
+        "days"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "clientIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "startDate": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "format": "date"
+            }
+          ]
+        },
+        "weekCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "number",
+              "order",
+              "title",
+              "sessionDescription",
+              "rows"
+            ],
+            "properties": {
+              "number": {
+                "type": "string"
+              },
+              "order": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "sessionDescription": {
+                "type": "string"
+              },
+              "weekDays": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maxItems": 104
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/row1"
+                }
+              },
+              "executionWeeks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 104,
+                "items": {
+                  "$ref": "#/$defs/execution"
+                }
+              },
+              "executionOverrides": {
+                "type": "array",
+                "items": {
+                  "type": "boolean"
+                },
+                "maxItems": 104
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "row2": {
+      "type": "object",
+      "required": [
+        "code",
+        "exercise",
+        "weeks",
+        "rowId"
+      ],
+      "properties": {
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string"
+        },
+        "exercise": {
+          "type": "string"
+        },
+        "exerciseId": {
+          "type": "string"
+        },
+        "values": {
+          "$ref": "#/$defs/values"
+        },
+        "weeks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 104,
+          "items": {
+            "$ref": "#/$defs/values"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "content2": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "clientIds",
+        "startDate",
+        "weekCount",
+        "days"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "clientIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "startDate": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "format": "date"
+            }
+          ]
+        },
+        "weekCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "number",
+              "order",
+              "title",
+              "sessionDescription",
+              "rows",
+              "executionWeeks",
+              "executionOverrides"
+            ],
+            "properties": {
+              "number": {
+                "type": "string"
+              },
+              "order": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "sessionDescription": {
+                "type": "string"
+              },
+              "weekDays": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maxItems": 104
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/row2"
+                }
+              },
+              "executionWeeks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 104,
+                "items": {
+                  "$ref": "#/$defs/execution"
+                }
+              },
+              "executionOverrides": {
+                "type": "array",
+                "items": {
+                  "type": "boolean"
+                },
+                "maxItems": 104
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "group3": {
+      "type": "object",
+      "required": [
+        "id",
+        "block",
+        "type",
+        "rowIds",
+        "rounds",
+        "instructions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "block": {
+          "type": "string",
+          "pattern": "^[A-Z]+$"
+        },
+        "type": {
+          "const": "superset"
+        },
+        "rowIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "instructions": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "restBetweenRounds"
+            ]
+          },
+          {
+            "required": [
+              "restBetweenExercises"
+            ]
+          },
+          {
+            "required": [
+              "exerciseRest"
+            ]
+          }
+        ]
+      }
+    },
+    "execution3": {
+      "type": "object",
+      "required": [
+        "blocks",
+        "blockOverrides",
+        "groups"
+      ],
+      "properties": {
+        "blocks": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Z]+$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "individual",
+                  "superset"
+                ]
+              },
+              "rounds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "instructions": {
+                "type": "string"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "superset"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "rounds"
+                  ]
+                }
+              }
+            ],
+            "additionalProperties": true
+          }
+        },
+        "blockOverrides": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Z]+$"
+          },
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group3"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "row3": {
+      "type": "object",
+      "required": [
+        "code",
+        "exercise",
+        "weeks",
+        "rowId",
+        "block"
+      ],
+      "properties": {
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string"
+        },
+        "exercise": {
+          "type": "string"
+        },
+        "exerciseId": {
+          "type": "string"
+        },
+        "values": {
+          "$ref": "#/$defs/values"
+        },
+        "weeks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 104,
+          "items": {
+            "$ref": "#/$defs/values"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "boolean"
+            }
+          }
+        },
+        "block": {
+          "type": "string",
+          "pattern": "^([A-Z]+)?$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "content3": {
+      "type": "object",
+      "required": [
+        "name",
+        "description",
+        "clientIds",
+        "startDate",
+        "weekCount",
+        "days",
+        "executionModel",
+        "scheduleWeeks"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "clientIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "startDate": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "string",
+              "format": "date"
+            }
+          ]
+        },
+        "weekCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "number",
+              "order",
+              "title",
+              "sessionDescription",
+              "rows",
+              "executionWeeks",
+              "executionOverrides",
+              "sessionId"
+            ],
+            "properties": {
+              "number": {
+                "type": "string"
+              },
+              "order": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "sessionDescription": {
+                "type": "string"
+              },
+              "weekDays": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "maxItems": 104
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/row3"
+                }
+              },
+              "executionWeeks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 104,
+                "items": {
+                  "$ref": "#/$defs/execution3"
+                }
+              },
+              "executionOverrides": {
+                "type": "array",
+                "items": {
+                  "type": "boolean"
+                },
+                "maxItems": 104
+              },
+              "sessionId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "weekUnscheduled": {
+                "type": "array",
+                "items": {
+                  "type": "boolean"
+                },
+                "maxItems": 104
+              },
+              "dayOrders": {
+                "type": "array",
+                "maxItems": 104,
+                "items": {
+                  "type": "object",
+                  "propertyNames": {
+                    "pattern": "^[1-7]$"
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "executionModel": {
+          "const": "block-ss-v3"
+        },
+        "scheduleWeeks": {
+          "type": "array",
+          "maxItems": 104,
+          "items": {
+            "type": "object",
+            "required": [
+              "week",
+              "entries",
+              "pending"
+            ],
+            "properties": {
+              "week": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 104
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "sessionId",
+                    "sourceIndex",
+                    "title",
+                    "day",
+                    "order",
+                    "rank"
+                  ],
+                  "properties": {
+                    "sessionId": {
+                      "type": "string"
+                    },
+                    "sourceIndex": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    "order": {
+                      "type": "string"
+                    },
+                    "rank": {
+                      "type": "number"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "pending": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "sessionId",
+                    "day"
+                  ],
+                  "properties": {
+                    "sessionId": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "null"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
