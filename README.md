@@ -1,4 +1,4 @@
-# Editores Harbiz v6.6.0 — candidata
+# Editores Harbiz v6.6.0 
 
 Biblioteca de plantillas de Workouts, categorías personalizadas e inserción mediante copias independientes. Base verificada: v6.5.12-panels3.
 
