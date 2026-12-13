@@ -1,3 +1,51 @@
+# v6.6.0 — candidata 6.6.0-templates1 · 13/12/2026
+
+- Biblioteca de plantillas independientes y categorías dinámicas con caché y sincronización Drive por revisión.
+- Inserción desde el programador y sesiones vacías; extracción por semana y copias profundas.
+- Diálogos de búsqueda, edición, importación/exportación y conflictos.
+- Vídeos portables en PDF y actualización de selectores de prioridad al activar sesiones.
+- Clientes y ejercicios solo bajo actualización manual.
+- Shell/caché/manifest actualizados. Candidata sin publicación; Drive real y dispositivos físicos pendientes.
+
+---
+
+# Revisión 6.5.12-panels3
+
+Ordenación física de paneles, también vacíos, e inserción de ejercicios por ID corregidas. Publicación manual; almacenamiento Drive real pendiente de validar.
+
+# Revisión 6.5.12-habitual2
+
+Sincronización de días habituales, excepciones semanales, prioridades, calendario y orden del editor corregida. Publicación manual; Drive real pendiente de validación.
+
+# v6.5.12
+
+- Orden cronológico de secciones sin modificar la identidad ni el orden interno de los datos.
+- Privacidad de descripción PDF comprobada; nombres JSON conservados.
+- Adaptador de archivos activos por cliente, revisiones de seguridad e índice externo.
+- Drive real, homónimos, concurrencia y permisos entre aplicaciones: consultar límites del informe.
+
+# v6.5.11
+
+- Programador global: semanas en filas y siete días en columnas, con etiquetas fijas y desplazamiento interno.
+- Tarjetas, menús accesibles, movimientos de apariciones entre días/semanas y resolución explícita de conflictos de cargas.
+- Duplicación semanal independiente y eliminación por aparición, semana o programa, con Deshacer protegido.
+- Prioridades por sesión/semana/día y sincronización inmediata con los editores, sin propagación de acciones del calendario.
+- PDF, JSON, bibliotecas, borradores y flujo de Drive conservados; versión/caché nuevas sin cambiar la identidad de la PWA.
+- Entrega para publicación manual por Juan. No se realizan escrituras en GitHub sin petición expresa.
+
+# v6.5.9
+
+- Correcciones de orden PDF y exportación JSON; normalización de descansos sin activar semanas inactivas.
+- Prioridad independiente por día y semana, con sincronización bidireccional y distribución compacta horizontal.
+
+# v6.5.8
+
+- Navegación rápida Tab/Mayús+Tab por campos visibles de Programas y Workouts.
+- Selección de contenido, foco azul y desplazamiento automático.
+- Acceso a auxiliares con Alt+Enter y regreso mediante Escape.
+- Nuevas filas, semanas y sesiones compatibles; sin cambios de JSON/Harbiz/PDF.
+- Versión y caché actualizadas, con almacenamiento anterior conservado.
+
 # v6.5.7
 
 - Contador automático visual de series por sesión y semana.

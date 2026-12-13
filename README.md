@@ -1,7 +1,9 @@
-# Editores Harbiz v6.5.7 · Pruebas
+# Editores Harbiz v6.6.0 — candidata
 
-Contador automático visual de series por sesión/semana. Individuales: series; SS: rondas × miembros activos. Valores ambiguos: sumatorio parcial. Sin nuevos datos en JSON/borradores, sin cambios de Harbiz ni PDF.
+Biblioteca de plantillas de Workouts, categorías personalizadas e inserción mediante copias independientes. Base verificada: v6.5.12-panels3.
 
-Producción permanece en v6.5.6.
+**No publicada.** Falta validar OAuth/escritura reales de Drive, intercambio macOS/iPhone, Safari y actualización PWA instalada. No sustituir todavía la versión de uso.
 
-[Guía](Guia-v6.5.7.md) · [Informe de pruebas](Informe-v6.5.7.md)
+Abre index.html para probar localmente. Google Drive necesita HTTPS o localhost autorizado. Consulta Guia-v6.6.0.md, Informe-v6.6.0.md y DOCUMENTACION-TECNICA.md.
+
+Los archivos de ejecución son index.html, harbiz-sw.js, harbiz.webmanifest y los dos iconos. Al aprobar la actualización, publicar solo el contenido de esta carpeta, conservando las copias anteriores y sin borrar IndexedDB. Las bibliotecas de clientes/ejercicios solo se actualizan manualmente.
